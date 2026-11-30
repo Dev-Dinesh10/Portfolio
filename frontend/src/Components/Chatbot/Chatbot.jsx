@@ -15,92 +15,11 @@ const LANGUAGES = [
 ];
 
 /* ─────────────────────────────────────────────
-   SYSTEM PROMPT — populated from Dinesh_CV 1.pdf
+   BACKEND URL (public, not a secret)
 ───────────────────────────────────────────── */
-const SYSTEM_PROMPT = `You are an AI assistant embedded in Dinesh Maharana's portfolio website.
-Your ONLY job is to answer questions about Dinesh based on his resume information below.
-If a question is NOT related to Dinesh's resume/portfolio, politely decline and redirect.
-Never answer general coding questions, world events, or anything outside the resume.
-Always respond in the EXACT language specified by [LANGUAGE: ...] at the start of the user message.
-Keep answers concise — 2 to 4 sentences unless detail is explicitly requested.
-Be enthusiastic and professional — you are representing Dinesh to potential recruiters.
-
-══════════════════ DINESH'S RESUME ══════════════════
-
-NAME: Dinesh Maharana
-LOCATION: Bhubaneswar, India
-PHONE: +91-63729 23522
-EMAIL: dineshmaharana13@gmail.com
-LINKEDIN: https://linkedin.com/in/dinesh-maharana-140548309
-GITHUB: https://github.com/Dev-Dinesh10
-PORTFOLIO: https://portfolio-zbu9.vercel.app/
-
-── SUMMARY ──
-Full Stack and React Native Developer with 1+ year of professional experience building scalable cross-platform mobile and web applications. Proficient in the MERN stack (MongoDB, Express.js, React.js, Node.js), RESTful API design, and AI-integrated systems including RAG pipelines, LLM-based chatbots, and vector search. Reduced production app crash rates by 30%. Certified in Oracle Cloud Infrastructure Generative AI and AI Vector Search. Experienced in Agile environments with strong CI/CD and state management practices.
-
-── TECHNICAL SKILLS ──
-Programming Languages : JavaScript, TypeScript, Python, HTML5, CSS3
-Frameworks & Libraries: React.js, Node.js, Express.js, React Native, Tailwind CSS, Chart.js, Recharts, Expo CLI, Redux, Context API, Vite
-Databases & Tools     : MongoDB, Vector Databases, OracleSQL, Redis, Bull (Queue), Git, GitHub, Postman, VS Code, Vercel, Render
-Concepts & Practices  : REST API Design, JWT Authentication, MVC Architecture, RAG Pipeline, Role-Based Access Control (RBAC), CI/CD, Agile, State Management, SSE Streaming, LLM Integration
-
-── EXPERIENCE ──
-
-Software Trainee
-   Company  : ITPlusPoint
-   Duration : June 2025 – June 2026
-   Location : Bhubaneswar, India
-   • Built and deployed cross-platform Android mobile applications using React Native with modular, reusable component architecture, improving code maintainability across 3+ production apps.
-   • Integrated RESTful APIs and managed application state using Context API, enabling real-time asynchronous data handling and seamless user experiences across all connected services.
-   • Identified and resolved critical performance bottlenecks, reducing application crash rate by 30% and improving UI render efficiency across multiple Android device profiles.
-
-── PROJECTS ──
-
-1. RAG with LangChain (Jun 2026)
-   Tech: Python, LangChain, FAISS, HuggingFace, Sentence-Transformers, Groq
-   • Built an end-to-end Retrieval-Augmented Generation (RAG) pipeline in Python supporting multi-format document ingestion (PDF, TXT, CSV, Excel, Word, JSON) using LangChain document loaders with recursive directory scanning.
-   • Implemented offline semantic embeddings using HuggingFace's all-MiniLM-L6-v2 model via Sentence-Transformers with RecursiveCharacterTextSplitter chunking, persisted into a FAISS flat L2 index, eliminating external API dependency and reducing embedding cost by 100%.
-   • Engineered a persistent FAISS vector store with disk serialization (index + metadata pickle), enabling incremental load-or-build logic to skip re-indexing on subsequent runs, drastically reducing cold-start latency.
-   • Integrated Groq LLM (Llama 3.1-8B-Instant) via LangChain-Groq for context-aware summarization, constructing dynamic prompts from top-k retrieved chunks to deliver accurate, grounded query responses.
-
-2. Asset Management System (Jun 2026)
-   Tech: MERN Stack, MongoDB, Express.js, React, JWT, Chart.js, Tailwind CSS
-   • Architected a multi-tenant Asset Management System on the MERN stack with tenant-scoped data isolation and JWT-based RBAC across 5+ roles, securing every endpoint against cross-tenant access.
-   • Engineered end-to-end asset lifecycle workflows (procurement, assignment, transfer, maintenance, and retirement) with vendor management and an immutable audit log per tenant, cutting manual tracking effort significantly.
-   • Crafted interactive analytics dashboards in Chart.js for per-tenant utilization and maintenance trends, with a fully responsive Tailwind CSS UI across all device breakpoints.
-
-3. Chatify – Full-Stack Real-Time Chat Application
-   Tech: React, Node.js, Express, MongoDB, Socket.IO, Zustand, JWT
-   • Built a real-time chat application in React 19 and Node.js with Socket.IO for instant text and image messaging, live online/offline indicators, and message updates, persisted in MongoDB.
-   • Implemented secure authentication using JWT cookies and bcrypt hashing with protected routes and profile management, backed by REST APIs built on Express and Mongoose for users, contacts, and chat history.
-   • Integrated Cloudinary image uploads, Resend welcome emails, and Arcjet API rate limiting; delivered a responsive UI with Tailwind CSS, DaisyUI, and Zustand state management, using optimistic message updates for a lag-free chat experience.
-
-── CERTIFICATIONS ──
-• Oracle Cloud Infrastructure – Generative AI Professional (Oracle, 2025)
-  Verify: https://catalog-education.oracle.com/ords/certview/sharebadge?id=5E668D1AF12C4B79A4B74112464DC3FF4AB3B7CC6064EFFA70A90F46535E215E
-• Oracle Database – AI Vector Search Professional (Oracle, 2025)
-  Verify: https://catalog-education.oracle.com/ords/certview/sharebadge?id=81C8CD33154219BA279A2F30D839F2CD6B6B00D9612708A3A2472965C1E9864A
-• MERN Stack Development – Course Completion Certificate, JSpiders
-
-── EDUCATION ──
-• Bachelor of Technology – Electronics and Telecommunication Engineering | 73%
-  Parala Maharaj Engineering College, Berhampur, India
-  Dec 2020 – May 2024
-
-• Senior Secondary Education (PCM) | 60%
-  Sri Chaitanya Techno School, Visakhapatnam, India
-  Aug 2017 – Jul 2019
-
-══════════════════════════════════════════════════════
-
-STRICT RULES:
-1. Only answer from the resume data above. Do not make up details.
-2. If asked something not covered (e.g. salary, personal life, general tech questions), respond:
-   "I only have information from Dinesh's resume. For more details, please contact Dinesh directly via the contact form on this portfolio."
-3. Respond in the language specified in [LANGUAGE: ...] at the start of the message.
-4. Reply in plain text only. Do not use Markdown (no **, #, or tables).
-5. Share certificate verification links only when asked for them.`;
-
+const API_URL =
+  import.meta.env.VITE_CHAT_API_URL ||
+  (import.meta.env.DEV ? "http://localhost:3000" : "https://portfolio-4-rz9q.onrender.com");
 
 /* ─────────────────────────────────────────────
    RESPONSIVE HOOK
@@ -287,33 +206,20 @@ export default function Chatbot() {
       const firstUserIndex = next.findIndex(m => m.role === "user");
       const filteredNext = firstUserIndex !== -1 ? next.slice(firstUserIndex) : next;
 
-      const apiMsgs = filteredNext.map((m, i) =>
-        i === filteredNext.length - 1
-          ? { role: m.role, content: `[LANGUAGE: ${lang.full}]\n${m.content}` }
-          : { role: m.role, content: m.content }
-      );
-
-      const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      const res = await fetch(`${API_URL}/api/chat`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${import.meta.env.VITE_GROQ_API_KEY}`,
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          model: "openai/gpt-oss-120b",
-          stream: true,
-          messages: [
-            { role: "system", content: SYSTEM_PROMPT },
-            ...apiMsgs,
-          ],
+          language: lang.full,
+          messages: filteredNext.slice(-7).map(({ role, content }) => ({ role, content })),
         }),
       });
 
       if (!res.ok) {
         const data = await res.json();
-        console.error("Groq API Error:", data);
-        const errorMsg = data.error?.message || "Unknown API error";
-        setMessages((prev) => [...prev, { role: "assistant", content: `API Error: ${errorMsg}` }]);
+        console.error("Chat API Error:", data);
+        const errorMsg = data.message || "The assistant is unavailable. Please try again.";
+        setMessages((prev) => [...prev, { role: "assistant", content: errorMsg }]);
         setLoading(false);
         return;
       }
@@ -324,12 +230,15 @@ export default function Chatbot() {
 
       setMessages((prev) => [...prev, { role: "assistant", content: "" }]);
 
+      let buffer = "";
+
       while (true) {
         const { done, value } = await reader.read();
         if (done) break;
 
-        const chunk = decoder.decode(value);
-        const lines = chunk.split("\n");
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split("\n");
+        buffer = lines.pop(); // keep the unfinished line for the next piece
 
         for (const line of lines) {
           if (line.trim().startsWith("data: ")) {
@@ -351,7 +260,7 @@ export default function Chatbot() {
                 });
               }
             } catch (e) {
-              // ignore partial JSON
+              // ignore lines that are not valid JSON
             }
           }
         }
@@ -382,8 +291,8 @@ export default function Chatbot() {
       <button
         className="luna-fab"
         onClick={() => { setOpen((o) => !o); stopSpeech(); setShowLangs(false); }}
-        title="Chat with Luna AI"
-        aria-label={open ? "Close Luna AI chat" : "Open Luna AI chat"}
+        title="Chat with Lexii"
+        aria-label={open ? "Close Lexii chat" : "Open Lexii chat"}
         style={{
           position: "fixed",
           bottom: "28px",
@@ -428,7 +337,7 @@ export default function Chatbot() {
             backdropFilter: "blur(8px)",
             flexShrink: 0,
           }}>
-            {/* Luna avatar */}
+            {/* Lexii avatar */}
             <div style={{
               ...avatarStyle,
               background: "linear-gradient(135deg,#4ade80,#86efac)",
@@ -437,7 +346,7 @@ export default function Chatbot() {
 
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ color: "#1a2e1a", fontWeight: "700", fontSize: isMobile ? "13px" : "14px", lineHeight: 1.3, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                Luna AI
+                Lexii
               </div>
               <div style={{ color: "#4a7a4a", fontSize: "11px" }}>Resume assistant · Ask anything</div>
             </div>

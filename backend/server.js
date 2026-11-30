@@ -3,9 +3,13 @@ const express = require("express");
 const cors = require("cors");
 
 const contactRoutes = require("./routes/contactRoutes");
+const chatRoutes = require("./routes/chatRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+// Render runs the app behind a proxy; needed to read visitor IPs
+app.set("trust proxy", 1);
 
 // =====================
 // MIDDLEWARE
@@ -23,23 +27,15 @@ app.use(cors({
 
 
 // Body parsers
-app.use(express.json({ limit: "10mb" }));
-app.use(express.urlencoded({ extended: true }));
-
-// =====================
-// DATABASE (OPTIONAL)
-// =====================
-
-// If you want MongoDB, it MUST be a cloud DB (Atlas)
-// If you do NOT need DB for contact form, comment this whole block
-
-
+app.use(express.json({ limit: "100kb" }));
+app.use(express.urlencoded({ extended: true, limit: "100kb" }));
 
 // =====================
 // ROUTES
 // =====================
 
 app.use("/api/contact", contactRoutes);
+app.use("/api/chat", chatRoutes);
 
 // Health check
 app.get("/api/health", (req, res) => {
